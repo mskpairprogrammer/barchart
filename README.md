@@ -43,6 +43,28 @@ You can customize the screenshot by modifying the `take_screenshot()` function p
 - `output_dir`: Change the output directory
 - `filename`: Specify a custom filename
 
+## Daily view limit and blank pages
+
+Barchart allows a limited number of free page views a day; after that it shows a
+sign-up wall instead of the put-call page. The script now:
+
+- counts page loads (and refreshes) per day and stops before `DAILY_VIEW_LIMIT`
+  (default 20; set 0 to turn off, for example with a paid account)
+- checks the window title and page text for the wall (`PAYWALL_CHECK`,
+  `PAYWALL_PHRASES`) and stops the batch when it shows
+- never saves a blank screenshot: a page still blank after `MAX_RETRIES` is
+  reported as failed, and `MAX_CONSECUTIVE_BLANKS` blanks in a row stop the batch
+- lists the symbols it didn't get to as "Not run" in the batch summary
+
+## Tests
+
+```bash
+pip install pytest
+python -m pytest tests
+```
+
+The tests fake the screen and Windows calls, so they run on any OS.
+
 ## Output
 
 Screenshots are saved as PNG files in the `screenshots/` directory with the naming format:
