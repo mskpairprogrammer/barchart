@@ -37,6 +37,14 @@ Screenshots will be saved to the `screenshots/` directory with timestamps.
 
 ## Configuration
 
+Settings live in a `.env` file next to `screenshot.py`, which is not committed. Copy the template and set your
+own paths:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+
 You can customize the screenshot by modifying the `take_screenshot()` function parameters:
 
 - `url`: Change the target URL
